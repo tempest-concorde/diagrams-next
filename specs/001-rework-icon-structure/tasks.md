@@ -29,7 +29,7 @@ repo per plan.md. Governance/spec paths under `specs/` are relative to diagrams-
 
 **Purpose**: Branch, test tooling, and shared constants.
 
-- [ ] T001 Create feature branch `001-rework-icon-structure` from `main` in the
+- [x] T001 Create feature branch `001-rework-icon-structure` from `main` in the
   drawio-lib-gen repository and open a GitLab issue tracking the re-engineering,
   per plan.md § Implementation & Delivery Workflow (issues-first)
 - [ ] T002 [P] Add a hatch test environment with pytest to `pyproject.toml`
@@ -173,7 +173,7 @@ the tree; the run completes and the summary lists both with reasons.
 
 **Purpose**: Delivery on GitLab per plan.md § Implementation & Delivery Workflow.
 
-- [ ] T023 Raise/refresh GitLab issues for each completed story slice (US1–US3) and
+- [x] T023 Raise/refresh GitLab issues for each completed story slice (US1–US3) and
   cross-reference the commits that close them in the drawio-lib-gen repository
 - [ ] T024 Push the feature branch and open a merge request on
   gitlab.cee.redhat.com/chbutler/drawio-lib-gen referencing the issues and
