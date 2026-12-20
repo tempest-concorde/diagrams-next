@@ -84,7 +84,7 @@ least one SVG appears in at least one library; libraries load in drawio.
   `Icon.category`, `ProductMapping.names`); title normalization; collision resolution
   by byte-diff — identical merge, different disambiguate (data-model.md
   `Icon.collision_group`)
-- [ ] T008 [P] [US1] Write `tests/unit/test_render.py`: entries carry
+- [x] T008 [P] [US1] Write `tests/unit/test_render.py`: entries carry
   `{title, aspect:"fixed", w, h, data:image/svg+xml;base64}` with dimensions from the
   SVG viewBox (data-model.md `LibraryEntry`, `IconAsset.width`/`IconAsset.height`);
   library filename `<Category> - <token>.xml` and entries sorted by title
