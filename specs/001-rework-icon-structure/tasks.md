@@ -280,7 +280,7 @@ Task: "render.py"              # T012
 - [ ] T029 Define and test-pin the `Icons/UI icons` handling rule — captured per FR-002
   (SVG-bearing dir ⇒ ≥1 entry), colour tokens unparsed ⇒ reported per FR-004, target
   library rule made explicit in mapping — before T011 is implemented (missing)
-- [ ] T030 Review the `__getattr__` deprecation shims re-exposing
+- [x] T030 Review the `__getattr__` deprecation shims re-exposing
   `colors`/`prefixes`/`selected_directories` in `src/drawio_lib_gen/__init__.py`: remove
   them or document why the extra compatibility surface is justified, per Constitution V
   and the plan's delete-not-alongside decision (unrequested)
