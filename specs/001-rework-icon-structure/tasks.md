@@ -96,7 +96,7 @@ least one SVG appears in at least one library; libraries load in drawio.
 ### Implementation for User Story 1
 
 - [x] T010 [US1] Implement `src/drawio_lib_gen/discovery.py` until T006 is green
-- [ ] T011 [US1] Implement `src/drawio_lib_gen/mapping.py` and the product list
+- [x] T011 [US1] Implement `src/drawio_lib_gen/mapping.py` and the product list
   `src/drawio_lib_gen/data/products.txt` until T007 is green
 - [x] T012 [US1] Implement `src/drawio_lib_gen/render.py` (absorbing `mxfile.py` and
   `svg.py`; delete both) until T008 is green
