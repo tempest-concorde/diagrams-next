@@ -19,7 +19,7 @@ governance docs live in diagrams-next.
 
 ```shell
 cd drawio-lib-gen
-hatch run test
+hatch run test:test
 ```
 
 **Expected**: full pytest suite green, covering discovery, mapping, rendering, and
