@@ -130,7 +130,7 @@ generated without manual intervention; two runs produce identical files.
 - [ ] T016 [US2] Enforce deterministic ordering in `src/drawio_lib_gen/render.py`
   (sorted entries, fixed library emission order, stable summary path) until T015 is
   green
-- [ ] T017 [US2] Rewrite `README.md`: drop the Google Drive legacy instructions; add
+- [x] T017 [US2] Rewrite `README.md`: drop the Google Drive legacy instructions; add
   the single regeneration command, fixture-based test run, and usage per
   contracts/cli.md and quickstart.md (FR-010, SC-005)
 - [ ] T018 [US2] Verify the clean-checkout path end-to-end (`hatch run test`,
