@@ -284,3 +284,22 @@ Task: "render.py"              # T012
   `colors`/`prefixes`/`selected_directories` in `src/drawio_lib_gen/__init__.py`: remove
   them or document why the extra compatibility surface is justified, per Constitution V
   and the plan's delete-not-alongside decision (unrequested)
+
+## Phase 8: Convergence
+
+- [ ] T031 Implement explicit subtree exclusion per the user amendment of 2026-12-20:
+  `Icons/UI icons` and `Icons/Social media icons` MUST be excluded from capture —
+  shipped exclusion data alongside the tool, discovery skips them, and the run summary
+  reports them as excluded (with dir/file counts). SC-001 denominator becomes 874
+  SVG-bearing dirs (was 894) per FR-002 (as amended), FR-007 (missing)
+- [ ] T032 Adjust the fixture plan to the exclusion requirement (supersedes T028/#25):
+  keep the grouping-folder fixture case (production
+  `Icons/Icons/Buildings and industries/<Icon>/` nesting) and add small
+  `Icons/UI icons/` + `Icons/Social media icons/` fixture subtrees that tests assert
+  are EXCLUDED and reported — do not add UI-icons capture cases per FR-001 and the user
+  amendment (partial)
+- [ ] T033 Mark T029 superseded: close GitLab issue #26 and record in tasks.md that
+  the UI-icons capture rule is moot under the exclusion requirement (contradicts)
+- [ ] T034 Amend spec.md FR-002 and SC-001 to record the user amendment of 2026-12-20:
+  the two named subtrees are explicitly excluded; the capture-all "no peripheral
+  exclusions" wording is narrowed accordingly (contradicts)
