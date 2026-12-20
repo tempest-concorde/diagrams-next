@@ -32,9 +32,9 @@ repo per plan.md. Governance/spec paths under `specs/` are relative to diagrams-
 - [x] T001 Create feature branch `001-rework-icon-structure` from `main` in the
   drawio-lib-gen repository and open a GitLab issue tracking the re-engineering,
   per plan.md § Implementation & Delivery Workflow (issues-first)
-- [ ] T002 [P] Add a hatch test environment with pytest to `pyproject.toml`
+- [x] T002 [P] Add a hatch test environment with pytest to `pyproject.toml`
   (`[tool.hatch.envs.test]` with a `test = "pytest"` script)
-- [ ] T003 [P] Replace the legacy `colors` / `prefixes` / `selected_directories`
+- [x] T003 [P] Replace the legacy `colors` / `prefixes` / `selected_directories`
   constants in `src/drawio_lib_gen/__init__.py` with new shared constants: canonical
   colour tokens, category display names, and file-format suffixes per data-model.md
   `Library.colour_token` / `Icon.category`
