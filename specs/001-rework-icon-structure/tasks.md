@@ -178,7 +178,7 @@ the tree; the run completes and the summary lists both with reasons.
 - [ ] T024 Push the feature branch and open a merge request on
   gitlab.cee.redhat.com/chbutler/drawio-lib-gen referencing the issues and
   `specs/001-rework-icon-structure/spec.md` (FR-011, SC-006)
-- [ ] T025 Run the monitoring loop over the open MRs (`glab mr view` / GitLab API):
+- [x] T025 Run the monitoring loop over the open MRs (`glab mr view` / GitLab API):
   review state, diffs, and pipeline results; post feedback to the MR/issues; consume
   the feedback in follow-up commits; iterate until mergeable
 - [ ] T026 [P] Bump the version in `src/drawio_lib_gen/__about__.py` and run the full
