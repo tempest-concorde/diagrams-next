@@ -64,6 +64,11 @@ One palette entry inside a Library's `<mxlibrary>` XML.
 | `w`, `h` | int | from the SVG `viewBox` |
 | `data` | data URI | `data:image/svg+xml;base64,<payload>` of the SVG |
 
+**Validation**: `LibraryEntry.from_svg` raises `ValueError` (message naming the
+`viewBox`) for an SVG with no usable viewBox — never silently zero or garbage
+dimensions — so the pipeline can catch it per-file and record the skip (State
+transitions: file-level problems are skips).
+
 ## ProductMapping
 
 The shipped classification list (`data/products.txt`, one name per line).
@@ -88,6 +93,7 @@ console rendering.
 | `non_canonical_tokens` | list[string] | e.g. `whte`, `dark`, `standard` (FR-005) |
 | `collisions` | list[{titles, action: merged \| disambiguated}] | every collision outcome (FR-013) |
 | `product_assignments` | list[{icon, category}] | product-mapped icons (FR-008) |
+| `excluded_subtrees` | list[{directory, directories, svg_files}] | amendment-excluded subtrees with their SVG-bearing directory and SVG file counts (FR-002 as amended, FR-007; T031/#28) |
 
 **Validation (SC-001)**: `icons_captured` must equal the number of icon directories
 holding at least one SVG — the quickstart check compares this against a raw directory
