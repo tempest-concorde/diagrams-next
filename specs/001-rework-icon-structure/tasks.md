@@ -121,7 +121,7 @@ generated without manual intervention; two runs produce identical files.
 
 ### Tests for User Story 2 (write first — must FAIL)
 
-- [ ] T015 [P] [US2] Write `tests/integration/test_determinism.py`: two consecutive
+- [x] T015 [P] [US2] Write `tests/integration/test_determinism.py`: two consecutive
   runs over `fixtures/icon-tree/` produce byte-identical library files and summary
   (SC-003; data-model.md `Library.entries` ordering guarantee)
 
@@ -154,7 +154,7 @@ the tree; the run completes and the summary lists both with reasons.
   `found = captured + skipped`; unused files aggregated by reason; unparseable names
   and non-image files itemized; non-canonical tokens, collisions, and product
   assignments listed (data-model.md `RunSummary` fields)
-- [ ] T020 [P] [US3] Write `tests/integration/test_coverage.py`: `icons_captured`
+- [x] T020 [P] [US3] Write `tests/integration/test_coverage.py`: `icons_captured`
   equals the number of SVG-bearing directories in the fixture tree (SC-001;
   quickstart.md scenario 3)
 
