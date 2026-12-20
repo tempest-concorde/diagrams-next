@@ -133,7 +133,7 @@ generated without manual intervention; two runs produce identical files.
 - [x] T017 [US2] Rewrite `README.md`: drop the Google Drive legacy instructions; add
   the single regeneration command, fixture-based test run, and usage per
   contracts/cli.md and quickstart.md (FR-010, SC-005)
-- [ ] T018 [US2] Verify the clean-checkout path end-to-end (`hatch run test`,
+- [x] T018 [US2] Verify the clean-checkout path end-to-end (`hatch run test`,
   `hatch run drawio-lib-gen ...`) and close any pyproject.toml gaps found
 
 **Checkpoint**: User Stories 1 and 2 both work independently.
@@ -162,7 +162,7 @@ the tree; the run completes and the summary lists both with reasons.
 
 - [x] T021 [US3] Implement `src/drawio_lib_gen/report.py` (JSON artifact + rich
   console view) until T019 is green
-- [ ] T022 [US3] Wire the report into `src/drawio_lib_gen/cli/__init__.py` with the
+- [x] T022 [US3] Wire the report into `src/drawio_lib_gen/cli/__init__.py` with the
   `--summary` option per contracts/cli.md until T020 is green
 
 **Checkpoint**: All user stories independently functional.
