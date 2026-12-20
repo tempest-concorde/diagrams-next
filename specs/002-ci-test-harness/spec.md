@@ -14,6 +14,14 @@ review loop. This feature adds a minimum quality-assurance harness: four automat
 gates — tests, type safety, lint cleanliness, and Google-style docstring coverage —
 that run on every change and block merges when red.
 
+## Clarifications
+
+### Session 2026-12-20
+
+- Q: How strict should the type-safety gate be? → A: Standard strict-ish — check all package and test code with mypy defaults plus no-implicit-optin essentials (no untyped defs in our code); minimal remediation of the legacy modules.
+- Q: How should the gates treat pushes directly to main — block them too, or only block merge requests? → A: Fully protected main — direct pushes rejected outright; merges require green gates.
+- Q: How broad should the lint gate's rule set be? → A: Defaults plus docstring rules pinned to the Google convention — one tool and one config cover both the lint gate and the docstring gate.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Four Quality Gates Block Merges (Priority: P1)
@@ -34,9 +42,9 @@ merge. Revert it; the pipeline passes and the MR can merge.
 
 1. **Given** an MR whose suite has a failing test, **When** the pipeline runs,
    **Then** the pipeline fails and the MR is blocked from merging.
-2. **Given** a push to main introducing a type error, lint violation, or missing
-   public-function docstring, **When** the pipeline runs, **Then** the push is
-   flagged red in the pipeline history.
+2. **Given** an attempt to push directly to main, **When** the push is made,
+   **Then** the push is rejected by branch protection and the change must go
+   through a merge request.
 3. **Given** a change with all four gates green, **When** the pipeline completes,
    **Then** the merge is unblocked and the run is recorded as passed.
 
@@ -100,17 +108,22 @@ gate fails naming the exact location. Restore it; the gate passes.
 
 ### Functional Requirements
 
-- **FR-001**: The repository MUST run an automated quality pipeline on every push to
-  main and every merge request targeting main.
+- **FR-001**: The repository MUST run an automated quality pipeline on every merge
+  request and every push to a feature branch.
 - **FR-002**: The pipeline MUST run the full test suite (gate: tests); any test
   failure fails the pipeline.
 - **FR-003**: The pipeline MUST run static type checking (gate: type safety); any
-  type error fails the pipeline.
+  type error fails the pipeline. Strictness level: standard strict-ish — all package
+  and test code checked with mypy defaults plus no-implicit-optin essentials (no
+  untyped definitions in the project's own code); legacy modules receive minimal
+  remediation to pass.
 - **FR-004**: The pipeline MUST run lint checking (gate: lint); any lint violation
-  fails the pipeline.
+  fails the pipeline. Rule scope: the linter's default rule set plus its docstring
+  rules pinned to the Google convention, in one configuration.
 - **FR-005**: The pipeline MUST validate Google-style docstring coverage (gate:
   docstrings): every public module, class, and function MUST carry a conforming
-  docstring; any gap fails the pipeline.
+  docstring; any gap fails the pipeline. Enforced via the lint tool's
+  Google-convention docstring rules (same configuration as FR-004).
 - **FR-006**: All four gates MUST be green on main at the moment the harness is
   introduced — existing violations MUST be remediated in the introducing change, not
   suppressed by blanket per-file exclusions.
@@ -122,6 +135,9 @@ gate fails naming the exact location. Restore it; the gate passes.
   pipelines (dispatcher, agent, poll); it attaches to ordinary push/MR pipelines only.
 - **FR-010**: A complete four-gate run MUST complete within 5 minutes on the
   project's runners.
+- **FR-011**: The default branch MUST be protected: direct pushes are rejected
+  outright, and a merge request cannot merge unless all four gates are green on its
+  latest pipeline run.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -145,6 +161,8 @@ gate fails naming the exact location. Restore it; the gate passes.
   command.
 - **SC-005**: 100% of public modules, classes, and functions carry Google-style
   docstrings, machine-verified on every run.
+- **SC-006**: Branch protection rejects every direct push to main, and pipeline
+  history shows no merge landed without green gates.
 
 ## Assumptions
 
@@ -155,8 +173,8 @@ gate fails naming the exact location. Restore it; the gate passes.
   subsumed by this feature and closes when the harness lands.
 - Existing tooling is reused where present: the hatch test environment (pytest) and
   types environment (mypy) already in `pyproject.toml`. Lint and docstring
-  enforcement use the lint tool's Google-convention docstring rules or an equivalent
-  validator — decided at plan time.
+  enforcement use one tool (ruff) with its Google-convention docstring rules —
+  decided in clarification, not at plan time.
 - The legacy modules scheduled for deletion under feature 001 (`io.py`, `mxfile.py`,
   `svg.py`, `script.py`) are minimally remediated so the gates pass until their
   deletion; no permanent per-file suppressions.
@@ -165,3 +183,7 @@ gate fails naming the exact location. Restore it; the gate passes.
 - Feature-001's failing-first branches are judged on their own branch state — a
   branch whose new tests are red-by-design fails its pipeline until the paired
   implementation lands, which is the correct signal for that workflow.
+- Under branch protection, the established delivery flow is unaffected: fullsend and
+  the outer loop deliver via merge requests (merging is allowed once gates are
+  green); only direct pushes to main end (the pre-harness docs-direct-push practice
+  included).
