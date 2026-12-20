@@ -292,7 +292,7 @@ Task: "render.py"              # T012
   shipped exclusion data alongside the tool, discovery skips them, and the run summary
   reports them as excluded (with dir/file counts). SC-001 denominator becomes 874
   SVG-bearing dirs (was 894) per FR-002 (as amended), FR-007 (missing)
-- [ ] T032 Adjust the fixture plan to the exclusion requirement (supersedes T028/#25):
+- [x] T032 Adjust the fixture plan to the exclusion requirement (supersedes T028/#25):
   keep the grouping-folder fixture case (production
   `Icons/Icons/Buildings and industries/<Icon>/` nesting) and add small
   `Icons/UI icons/` + `Icons/Social media icons/` fixture subtrees that tests assert
