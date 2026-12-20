@@ -71,7 +71,7 @@ least one SVG appears in at least one library; libraries load in drawio.
 
 ### Tests for User Story 1 (write first — must FAIL)
 
-- [ ] T006 [P] [US1] Write `tests/unit/test_discovery.py`: icon directories discovered
+- [x] T006 [P] [US1] Write `tests/unit/test_discovery.py`: icon directories discovered
   structurally with identity = directory (data-model.md `Icon.directory`); captured
   requires ≥1 SVG (data-model.md `Icon.assets`); format classified svg/png/other with
   junk skipped (data-model.md `IconAsset.format`); arbitrary nesting, PNG-only
