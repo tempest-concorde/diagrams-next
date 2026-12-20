@@ -43,15 +43,22 @@ hatch run drawio-lib-gen Icons -o output
 python - <<'EOF'
 import json, pathlib
 s = json.load(open("output/run-summary.json"))
+excluded = sum(sub["directories"] for sub in s["excluded_subtrees"])
 svg_dirs = sum(1 for d in pathlib.Path("Icons").rglob("*") if d.is_dir() and any(f.suffix == ".svg" for f in d.iterdir()))
-assert s["icons_captured"] == svg_dirs, (s["icons_captured"], svg_dirs)
-print("coverage OK:", svg_dirs, "icon dirs captured")
+assert s["icons_captured"] == svg_dirs - excluded, (s["icons_captured"], svg_dirs, excluded)
+print("coverage OK:", svg_dirs - excluded, "icon dirs captured")
 EOF
 ```
 
+The census subtracts the SVG-bearing directories of the amendment-excluded
+subtrees (the run summary's `excluded_subtrees`, FR-002 as amended): those
+directories are reported as excluded, never captured — the same SC-001 oracle
+`tests/integration/test_coverage.py` pins against the fixture tree.
+
 **Expected**: run completes in under 10 minutes (SC-004); the assertion passes,
-proving 100% capture of SVG-bearing directories (SC-001); the summary lists
-non-canonical colour tokens, product assignments, and any collisions.
+proving 100% capture of SVG-bearing directories outside the amendment-excluded
+subtrees (SC-001); the summary lists non-canonical colour tokens, product
+assignments, and any collisions.
 
 ## Scenario 4 — Load in drawio (the deliverable)
 
