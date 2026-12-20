@@ -103,7 +103,7 @@ least one SVG appears in at least one library; libraries load in drawio.
 - [x] T013 [US1] Rewire `src/drawio_lib_gen/cli/__init__.py` to orchestrate
   discovery → mapping → render per contracts/cli.md (arguments, defaults, exit
   codes); delete the obsolete `io.py` and `script.py` until T009 is green
-- [ ] T014 [US1] Regenerate the production libraries against `Icons/` and update the
+- [x] T014 [US1] Regenerate the production libraries against `Icons/` and update the
   committed `Red Hat *.xml` files at the repo root (the deliverable users download);
   spot-check load in drawio (SC-002) and record the run summary counts
 
@@ -150,7 +150,7 @@ the tree; the run completes and the summary lists both with reasons.
 
 ### Tests for User Story 3 (write first — must FAIL)
 
-- [ ] T019 [P] [US3] Write `tests/unit/test_report.py`: summary counts satisfy
+- [x] T019 [P] [US3] Write `tests/unit/test_report.py`: summary counts satisfy
   `found = captured + skipped`; unused files aggregated by reason; unparseable names
   and non-image files itemized; non-canonical tokens, collisions, and product
   assignments listed (data-model.md `RunSummary` fields)
