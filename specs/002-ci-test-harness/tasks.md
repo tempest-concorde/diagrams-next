@@ -33,7 +33,7 @@ All paths relative to the drawio-lib-gen repository root unless they start with
 - [ ] T002 [P] Add mypy configuration to `pyproject.toml`: `disallow_untyped_defs`
   for `src/` and `tests/`, mypy defaults otherwise (research.md R3, spec FR-03
   standard strict-ish; data-model.md `RemediationScope.gates` = types)
-- [ ] T003 Add the hatch `lint` environment and aggregate `qa` script to
+- [x] T003 Add the hatch `lint` environment and aggregate `qa` script to
   `pyproject.toml`: `hatch run lint` = `ruff check`; `hatch run qa` = test →
   types:check → lint in CI order (contracts/qa-gates.md, FR-007; depends on T001,
   T002)
