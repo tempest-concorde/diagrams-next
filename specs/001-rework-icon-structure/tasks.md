@@ -100,7 +100,7 @@ least one SVG appears in at least one library; libraries load in drawio.
   `src/drawio_lib_gen/data/products.txt` until T007 is green
 - [x] T012 [US1] Implement `src/drawio_lib_gen/render.py` (absorbing `mxfile.py` and
   `svg.py`; delete both) until T008 is green
-- [ ] T013 [US1] Rewire `src/drawio_lib_gen/cli/__init__.py` to orchestrate
+- [x] T013 [US1] Rewire `src/drawio_lib_gen/cli/__init__.py` to orchestrate
   discovery → mapping → render per contracts/cli.md (arguments, defaults, exit
   codes); delete the obsolete `io.py` and `script.py` until T009 is green
 - [ ] T014 [US1] Regenerate the production libraries against `Icons/` and update the
