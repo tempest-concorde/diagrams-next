@@ -49,7 +49,7 @@ branch push, then enforcement flips (protected main, merge requires green).
 naming file/line/rule; after enforcement, a red-gated MR cannot merge and direct
 pushes to main are rejected (quickstart scenarios 1–2).
 
-- [ ] T004 [US1] Create `.gitlab/ci/qa.yml`: a single `quality` job with four steps
+- [x] T004 [US1] Create `.gitlab/ci/qa.yml`: a single `quality` job with four steps
   (install, test, types, lint) using the hatch commands from contracts/qa-gates.md,
   runner tag `itup-alm-x86`, and pipeline-source rules allowing only `push` and
   `merge_request_event` (FR-001..005, FR-009, FR-010; data-model.md
@@ -77,7 +77,7 @@ pushes to main are rejected (quickstart scenarios 1–2).
 job's verdicts; on a broken clone it fails with file/line/rule output (quickstart
 scenario 4).
 
-- [ ] T008 [P] [US2] Document the QA workflow in `README.md`: `hatch run qa` as the
+- [x] T008 [P] [US2] Document the QA workflow in `README.md`: `hatch run qa` as the
   one command, the per-gate commands, and local/CI parity (FR-007, SC-004;
   depends on T003)
 - [ ] T009 [US2] Verify local/CI verdict parity per quickstart scenario 4 on a
