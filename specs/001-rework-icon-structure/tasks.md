@@ -76,7 +76,7 @@ least one SVG appears in at least one library; libraries load in drawio.
   requires ≥1 SVG (data-model.md `Icon.assets`); format classified svg/png/other with
   junk skipped (data-model.md `IconAsset.format`); arbitrary nesting, PNG-only
   directories, and empty directories handled per spec.md edge cases
-- [ ] T007 [P] [US1] Write `tests/unit/test_mapping.py`: all three naming schemas
+- [x] T007 [P] [US1] Write `tests/unit/test_mapping.py`: all three naming schemas
   resolve to (icon, colour token) with the token kept as found — never remapped, and
   `standard` NOT folded into a coloured bucket (data-model.md
   `IconAsset.colour_token`; regression vs old `io.py`); product classification via the
