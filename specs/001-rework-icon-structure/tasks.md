@@ -181,7 +181,7 @@ the tree; the run completes and the summary lists both with reasons.
 - [x] T025 Run the monitoring loop over the open MRs (`glab mr view` / GitLab API):
   review state, diffs, and pipeline results; post feedback to the MR/issues; consume
   the feedback in follow-up commits; iterate until mergeable
-- [ ] T026 [P] Bump the version in `src/drawio_lib_gen/__about__.py` and run the full
+- [x] T026 [P] Bump the version in `src/drawio_lib_gen/__about__.py` and run the full
   quickstart.md validation pass (scenarios 1–5)
 - [ ] T027 Sync the governance record: commit any spec/plan/tasks updates in
     diagrams-next (`specs/001-rework-icon-structure/`)
