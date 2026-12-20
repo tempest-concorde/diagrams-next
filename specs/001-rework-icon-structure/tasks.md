@@ -298,7 +298,7 @@ Task: "render.py"              # T012
   `Icons/UI icons/` + `Icons/Social media icons/` fixture subtrees that tests assert
   are EXCLUDED and reported — do not add UI-icons capture cases per FR-001 and the user
   amendment (partial)
-- [ ] T033 Mark T029 superseded: close GitLab issue #26 and record in tasks.md that
+- [x] T033 Mark T029 superseded: close GitLab issue #26 and record in tasks.md that
   the UI-icons capture rule is moot under the exclusion requirement (contradicts)
 - [ ] T034 Amend spec.md FR-002 and SC-001 to record the user amendment of 2026-12-20:
   the two named subtrees are explicitly excluded; the capture-all "no peripheral
