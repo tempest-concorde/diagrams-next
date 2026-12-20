@@ -160,7 +160,7 @@ the tree; the run completes and the summary lists both with reasons.
 
 ### Implementation for User Story 3
 
-- [ ] T021 [US3] Implement `src/drawio_lib_gen/report.py` (JSON artifact + rich
+- [x] T021 [US3] Implement `src/drawio_lib_gen/report.py` (JSON artifact + rich
   console view) until T019 is green
 - [ ] T022 [US3] Wire the report into `src/drawio_lib_gen/cli/__init__.py` with the
   `--summary` option per contracts/cli.md until T020 is green
