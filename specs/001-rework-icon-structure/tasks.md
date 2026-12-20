@@ -47,12 +47,12 @@ repo per plan.md. Governance/spec paths under `specs/` are relative to diagrams-
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T004 [P] Create the fixture-tree core in `fixtures/icon-tree/`: icon directories
+- [x] T004 [P] Create the fixture-tree core in `fixtures/icon-tree/`: icon directories
   covering all three naming schemas (`Icon-Red_Hat-<Name>-A-<Colour>-RGB`,
   `icon-<name>-<colour>-RH`, `rh-icon-<name>-<colour>`) with SVG + PNG size variants,
   and icons carrying each odd colour token (`whte`, `dark`, `light`, `standard`,
   `reverse`) per research.md R3
-- [ ] T005 [P] Create the fixture-tree edge cases in `fixtures/icon-tree/`: a stray
+- [x] T005 [P] Create the fixture-tree edge cases in `fixtures/icon-tree/`: a stray
   non-image file (`.mkv`), a PNG-only directory, an empty directory, and a
   duplicate-title pair (one identical-asset pair, one different-asset pair) per
   data-model.md `Icon.collision_group`
@@ -268,3 +268,19 @@ Task: "render.py"              # T012
 - Every unit of work lands as a commit referencing its GitLab issue where one exists.
 - Old code (`io.py`, `script.py`, `mxfile.py`, `svg.py`, legacy constants) is deleted,
   not left alongside the replacement (constitution IV/V).
+
+## Phase 7: Convergence
+
+- [ ] T028 Extend `fixtures/icon-tree/` with the two production layouts it does not yet
+  cover — a grouping folder with nested icon dirs (e.g.
+  `Icons/Icons/Buildings and industries/Barn (agriculture)/`) and a UI-icons-style flat
+  dir (loose `rh-ui-icon-*.svg` with no colour tokens, plus hyphenated PNG size suffixes
+  like `.Extra-small-icon.png`) — and update `tests/unit/test_fixtures.py` to pin them
+  per FR-001/FR-002 (partial)
+- [ ] T029 Define and test-pin the `Icons/UI icons` handling rule — captured per FR-002
+  (SVG-bearing dir ⇒ ≥1 entry), colour tokens unparsed ⇒ reported per FR-004, target
+  library rule made explicit in mapping — before T011 is implemented (missing)
+- [ ] T030 Review the `__getattr__` deprecation shims re-exposing
+  `colors`/`prefixes`/`selected_directories` in `src/drawio_lib_gen/__init__.py`: remove
+  them or document why the extra compatibility surface is justified, per Constitution V
+  and the plan's delete-not-alongside decision (unrequested)
