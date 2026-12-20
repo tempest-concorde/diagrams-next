@@ -89,7 +89,7 @@ least one SVG appears in at least one library; libraries load in drawio.
   SVG viewBox (data-model.md `LibraryEntry`, `IconAsset.width`/`IconAsset.height`);
   library filename `<Category> - <token>.xml` and entries sorted by title
   (data-model.md `Library.filename`, `Library.entries`)
-- [ ] T009 [P] [US1] Write `tests/integration/test_e2e.py`: end-to-end over
+- [x] T009 [P] [US1] Write `tests/integration/test_e2e.py`: end-to-end over
   `fixtures/icon-tree/` — every SVG-bearing fixture directory yields ≥1 entry, run
   exits 0, edge-case directories surface per quickstart.md scenario 5
 
