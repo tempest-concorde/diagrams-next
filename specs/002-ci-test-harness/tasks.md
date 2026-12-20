@@ -26,7 +26,7 @@ All paths relative to the drawio-lib-gen repository root unless they start with
 
 ## Phase 1: Setup (Tool Configuration)
 
-- [ ] T001 [P] Add ruff configuration to `pyproject.toml`: default rule set plus
+- [x] T001 [P] Add ruff configuration to `pyproject.toml`: default rule set plus
   `[tool.ruff.lint.pydocstyle] convention = "google"`, `target-version = "py38"`
   (research.md R2; serves FR-004 and FR-005 in one config; data-model.md
   `QualityGate.name = lint`)
