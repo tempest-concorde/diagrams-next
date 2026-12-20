@@ -30,7 +30,7 @@ All paths relative to the drawio-lib-gen repository root unless they start with
   `[tool.ruff.lint.pydocstyle] convention = "google"`, `target-version = "py38"`
   (research.md R2; serves FR-004 and FR-005 in one config; data-model.md
   `QualityGate.name = lint`)
-- [ ] T002 [P] Add mypy configuration to `pyproject.toml`: `disallow_untyped_defs`
+- [x] T002 [P] Add mypy configuration to `pyproject.toml`: `disallow_untyped_defs`
   for `src/` and `tests/`, mypy defaults otherwise (research.md R3, spec FR-03
   standard strict-ish; data-model.md `RemediationScope.gates` = types)
 - [x] T003 Add the hatch `lint` environment and aggregate `qa` script to
