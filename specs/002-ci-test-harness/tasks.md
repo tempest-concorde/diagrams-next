@@ -80,7 +80,7 @@ scenario 4).
 - [x] T008 [P] [US2] Document the QA workflow in `README.md`: `hatch run qa` as the
   one command, the per-gate commands, and local/CI parity (FR-007, SC-004;
   depends on T003)
-- [ ] T009 [US2] Verify local/CI verdict parity per quickstart scenario 4 on a
+- [x] T009 [US2] Verify local/CI verdict parity per quickstart scenario 4 on a
   clean clone — identical order and outcomes, actionable failure output (SC-004,
   FR-008; depends on T005, T008)
 
