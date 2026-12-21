@@ -54,7 +54,7 @@ pushes to main are rejected (quickstart scenarios 1–2).
   runner tag `itup-alm-x86`, and pipeline-source rules allowing only `push` and
   `merge_request_event` (FR-001..005, FR-009, FR-010; data-model.md
   `PipelineRun.trigger` — never trigger-source; depends on T003)
-- [ ] T005 [US1] Extend `.gitlab-ci.yml` to include `qa.yml` on ordinary push/MR
+- [x] T005 [US1] Extend `.gitlab-ci.yml` to include `qa.yml` on ordinary push/MR
   pipelines without altering fullsend's trigger-source control-plane pipelines
   (FR-009; depends on T004)
 - [ ] T006 [US1] Validate Stage 1 per quickstart scenario 1: on a branch, inject a
