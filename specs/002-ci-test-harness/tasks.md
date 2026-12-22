@@ -57,7 +57,7 @@ pushes to main are rejected (quickstart scenarios 1–2).
 - [x] T005 [US1] Extend `.gitlab-ci.yml` to include `qa.yml` on ordinary push/MR
   pipelines without altering fullsend's trigger-source control-plane pipelines
   (FR-009; depends on T004)
-- [ ] T006 [US1] Validate Stage 1 per quickstart scenario 1: on a branch, inject a
+- [x] T006 [US1] Validate Stage 1 per quickstart scenario 1: on a branch, inject a
   failing test, an untyped def, an unused import, and a stripped public-function
   docstring; confirm each gate reports red with file/line/rule and nothing blocks
   (SC-002, FR-008; depends on T005)
