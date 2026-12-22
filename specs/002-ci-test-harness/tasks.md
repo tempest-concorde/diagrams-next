@@ -93,7 +93,7 @@ scenario 4).
 **Independent Test**: Remove any public function's docstring — the gate fails
 naming the location; restore it — green (quickstart scenario 1, docstring case).
 
-- [ ] T010 [US3] Validate the docstring gate per quickstart scenario 1: strip a
+- [x] T010 [US3] Validate the docstring gate per quickstart scenario 1: strip a
   public function's docstring → ruff pydocstyle D-rule red with location; restore →
   green; confirm coverage spans modules, classes, and functions (FR-005, SC-005;
   depends on T006)
