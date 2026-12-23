@@ -123,6 +123,9 @@ the run completes.
 - **FR-002**: The generator MUST capture all icons in the tree — every icon directory
   containing at least one SVG asset MUST yield at least one library entry;
   the previous tool's peripheral-icon exclusions MUST NOT be carried forward.
+  *(Owner amendment 2026-12-20: two subtrees are explicitly excluded from capture —
+  `Icons/UI icons` and `Icons/Social media icons` — by deliberate scope decision,
+  not as peripheral-icon exclusions; see SC-001 for the denominator.)*
 - **FR-003**: The generator MUST produce drawio library files that load and render
   correctly in drawio via File → Open Library.
 - **FR-004**: The generator MUST recognize the multiple naming schemas present in the
@@ -184,7 +187,10 @@ the run completes.
 
 - **SC-001**: 100% of icon directories in the replicated tree that contain at least
   one SVG asset are represented in at least one generated library (verifiable by
-  comparing the run summary against the tree).
+  comparing the run summary against the tree). *(Owner amendment 2026-12-20: the
+  denominator excludes `Icons/UI icons` and `Icons/Social media icons` — 874 of
+  the 894 SVG-bearing directories; the run summary's `excluded_subtrees` records
+  the two exclusions.)*
 - **SC-002**: Every generated library loads in drawio without errors.
 - **SC-003**: Two runs against the same input produce identical library files.
 - **SC-004**: A full run against the replicated tree (~533 icon directories,

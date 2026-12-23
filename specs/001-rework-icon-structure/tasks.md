@@ -300,6 +300,6 @@ Task: "render.py"              # T012
   amendment (partial)
 - [x] T033 Mark T029 superseded: close GitLab issue #26 and record in tasks.md that
   the UI-icons capture rule is moot under the exclusion requirement (contradicts)
-- [ ] T034 Amend spec.md FR-002 and SC-001 to record the user amendment of 2026-12-20:
+- [x] T034 Amend spec.md FR-002 and SC-001 to record the user amendment of 2026-12-20:
   the two named subtrees are explicitly excluded; the capture-all "no peripheral
   exclusions" wording is narrowed accordingly (contradicts)
