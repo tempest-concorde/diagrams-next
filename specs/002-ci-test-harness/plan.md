@@ -35,7 +35,7 @@ the artifacts. Issue #30 is subsumed and closes when Stage 1 lands.
 
 ## Technical Context
 
-**Language/Version**: Python >= 3.8 (existing repo constraint)
+**Language/Version**: Python >= 3.12 (owner decision 2026-12-23, #48)
 
 **Primary Dependencies**: pytest (existing hatch `test` env), mypy (existing hatch
 `types` env), ruff (new — lint + Google-convention docstring rules in one config),
