@@ -110,7 +110,7 @@ self-green and merges under enforcement (research.md R7).
   legacy `io.py`, `mxfile.py`, `svg.py`, `script.py`) gets a Google-style
   docstring; no suppressions (data-model.md `RemediationScope.suppressions` =
   none; depends on T007)
-- [ ] T012 Remediate type annotations repo-wide in one self-green MR — minimal
+- [x] T012 Remediate type annotations repo-wide in one self-green MR — minimal
   annotations to satisfy the standard strict-ish gate, behaviour unchanged
   (depends on T011)
 - [ ] T013 Remediate remaining lint violations repo-wide in one self-green MR
