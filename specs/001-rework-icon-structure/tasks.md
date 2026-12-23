@@ -287,7 +287,7 @@ Task: "render.py"              # T012
 
 ## Phase 8: Convergence
 
-- [ ] T031 Implement explicit subtree exclusion per the user amendment of 2026-12-20:
+- [x] T031 Implement explicit subtree exclusion per the user amendment of 2026-12-20:
   `Icons/UI icons` and `Icons/Social media icons` MUST be excluded from capture —
   shipped exclusion data alongside the tool, discovery skips them, and the run summary
   reports them as excluded (with dir/file counts). SC-001 denominator becomes 874
