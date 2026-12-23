@@ -34,7 +34,7 @@ A single file in an icon directory.
 |-------|------|-------|
 | `path` | path | file on disk |
 | `format` | `svg` \| `png` \| `other` | by extension; `other` (e.g. the stray `.mkv`) is skipped + reported (FR-006) |
-| `colour_token` | string | parsed from filename per schema; kept as found, never remapped (FR-005); unset for unparseable names |
+| `colour_key` | string | parsed from filename per schema; kept as found, never remapped (FR-005); unset for unparseable names |
 | `size_variant` | `large` \| `medium` \| `small` \| `ui_only` \| `vector` \| unset | from filename suffix where present |
 | `width`, `height` | int | parsed from SVG `viewBox`; required for embedded entries |
 
@@ -44,13 +44,13 @@ counted as unused; unparseable filenames are skipped + itemized in the Run Summa
 
 ## Library
 
-One generated drawio library file per (category, colour_token) pair that has entries.
+One generated drawio library file per (category, colour_key) pair that has entries.
 
 | Field | Type | Rules |
 |-------|------|-------|
 | `category` | `red_hat_icons` \| `red_hat_products` | from Icon.category |
-| `colour_token` | string | lower-cased token as found, e.g. `black`, `standard`, `whte` |
-| `filename` | string | `<Category display name> - <colour_token>.xml`, e.g. `Red Hat Icons - standard.xml` |
+| `colour_key` | string | lower-cased token as found, e.g. `black`, `standard`, `whte` |
+| `filename` | string | `<Category display name> - <colour_key>.xml`, e.g. `Red Hat Icons - standard.xml` |
 | `entries` | list[LibraryEntry] | sorted by title; deterministic order (SC-003) |
 
 ## LibraryEntry
@@ -91,7 +91,7 @@ console rendering.
 | `unused_files` | map[reason → count] | aggregated (e.g. `png_not_embedded`) |
 | `skipped_items` | list[{path, reason}] | itemized: unparseable names, non-image files, SVG-less icons |
 | `non_canonical_tokens` | list[string] | e.g. `whte`, `dark`, `standard` (FR-005) |
-| `collisions` | list[{titles, action: merged \| disambiguated}] | every collision outcome (FR-013) |
+| `collisions` | list[{titles, colour_key, action: merged \| disambiguated}] | every collision outcome with its colour token (FR-013) |
 | `product_assignments` | list[{icon, category}] | product-mapped icons (FR-008) |
 | `excluded_subtrees` | list[{directory, directories, svg_files}] | amendment-excluded subtrees with their SVG-bearing directory and SVG file counts (FR-002 as amended, FR-007; T031/#28) |
 

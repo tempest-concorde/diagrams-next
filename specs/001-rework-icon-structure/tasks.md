@@ -37,7 +37,7 @@ repo per plan.md. Governance/spec paths under `specs/` are relative to diagrams-
 - [x] T003 [P] Replace the legacy `colors` / `prefixes` / `selected_directories`
   constants in `src/drawio_lib_gen/__init__.py` with new shared constants: canonical
   colour tokens, category display names, and file-format suffixes per data-model.md
-  `Library.colour_token` / `Icon.category`
+  `Library.colour_key` / `Icon.category`
 
 ---
 
@@ -79,7 +79,7 @@ least one SVG appears in at least one library; libraries load in drawio.
 - [x] T007 [P] [US1] Write `tests/unit/test_mapping.py`: all three naming schemas
   resolve to (icon, colour token) with the token kept as found — never remapped, and
   `standard` NOT folded into a coloured bucket (data-model.md
-  `IconAsset.colour_token`; regression vs old `io.py`); product classification via the
+  `IconAsset.colour_key`; regression vs old `io.py`); product classification via the
   mapping list with default `red_hat_icons` and reported assignment (data-model.md
   `Icon.category`, `ProductMapping.names`); title normalization; collision resolution
   by byte-diff — identical merge, different disambiguate (data-model.md

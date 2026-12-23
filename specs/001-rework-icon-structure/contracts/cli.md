@@ -22,7 +22,7 @@ No further options. Configuration of categories and product names is data
 
 ## Outputs
 
-1. One `<Category> - <colour_token>.xml` drawio library per (category, colour token)
+1. One `<Category> - <colour_key>.xml` drawio library per (category, colour token)
    pair that has entries — e.g. `Red Hat Icons - black.xml`,
    `Red Hat Products - red.xml`, `Red Hat Icons - standard.xml`.
    Entries: `{title, aspect: "fixed", w, h, data: data:image/svg+xml;base64,...}` —
