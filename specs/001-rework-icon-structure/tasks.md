@@ -127,7 +127,7 @@ generated without manual intervention; two runs produce identical files.
 
 ### Implementation for User Story 2
 
-- [ ] T016 [US2] Enforce deterministic ordering in `src/drawio_lib_gen/render.py`
+- [x] T016 [US2] Enforce deterministic ordering in `src/drawio_lib_gen/render.py`
   (sorted entries, fixed library emission order, stable summary path) until T015 is
   green
 - [x] T017 [US2] Rewrite `README.md`: drop the Google Drive legacy instructions; add
