@@ -140,8 +140,20 @@ gate fails naming the exact location. Restore it; the gate passes.
   rule for each violation.
 - **FR-009**: The harness MUST NOT modify the behaviour of the fullsend control-plane
   pipelines (dispatcher, agent, poll); it attaches to ordinary push/MR pipelines only.
-- **FR-010**: A complete four-gate run MUST complete within 5 minutes on the
-  project's runners.
+- **FR-010**: A complete four-gate run SHOULD target completing within 5 minutes
+  on the project's runners as a performance goal: the quality job measures and
+  reports the four-gate elapsed time against that target, but MUST NOT fail on
+  the wall clock. The job-level timeout is a safety timeout only, and the
+  5-minute figure is not a Stage-1/Stage-2 gate.
+
+  **Amendment (2026-12-20; MR !19 discussion, chbutler)**: the original text
+  read "a complete four-gate run MUST complete within 5 minutes on the
+  project's runners." Review of MR !19 flagged that a wall-clock budget can
+  kill a cold-but-green run, and the maintainer rejected machine-enforced
+  budget checks ("the budget is not necessary"). FR-010 is therefore
+  observed, not enforced: the job reports elapsed time and no step may
+  reintroduce wall-clock enforcement of the 5-minute figure without a linked
+  maintainer decision.
 - **FR-011**: The default branch MUST be protected: direct pushes are rejected
   outright, and a merge request cannot merge unless all four gates are green on its
   latest pipeline run.
@@ -163,7 +175,9 @@ gate fails naming the exact location. Restore it; the gate passes.
 - **SC-002**: Deliberately introduced violations — a failing test, a type error, a
   lint breach, a missing public-function docstring — are each caught by their gate
   and block merge.
-- **SC-003**: A full pipeline run completes in under 5 minutes.
+- **SC-003**: A full pipeline run completes within the 5-minute performance
+  target (FR-010 as amended 2026-12-20, MR !19: measured and reported, never
+  a merge-blocking wall-clock gate).
 - **SC-004**: A contributor reproduces CI's verdict locally with one documented
   command.
 - **SC-005**: 100% of public modules, classes, and functions carry Google-style

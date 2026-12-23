@@ -53,4 +53,6 @@ line, and rule (FR-008). A gate failure anywhere fails the whole command.
 | Precondition | feature-001's failing-first wave merged; main's suite green |
 
 **Guarantees**: merges to main require all four gates green (SC-001); direct pushes
-are rejected (FR-011, SC-006); full-gate runs complete under 5 minutes (FR-010).
+are rejected (FR-011, SC-006); full-gate runs report their elapsed time against the
+5-minute target without failing on it (FR-010 as amended 2026-12-20, MR !19 —
+observed, not enforced).

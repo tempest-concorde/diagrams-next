@@ -53,7 +53,10 @@ pushes to main are rejected (quickstart scenarios 1–2).
   (install, test, types, lint) using the hatch commands from contracts/qa-gates.md,
   runner tag `itup-alm-x86`, and pipeline-source rules allowing only `push` and
   `merge_request_event` (FR-001..005, FR-009, FR-010; data-model.md
-  `PipelineRun.trigger` — never trigger-source; depends on T003)
+  `PipelineRun.trigger` — never trigger-source; depends on T003). FR-010 is
+  report-only per the 2026-12-20 amendment (MR !19, chbutler; spec.md FR-010):
+  the job measures and reports elapsed time against the 5-minute target and
+  MUST NOT fail on the wall clock.
 - [x] T005 [US1] Extend `.gitlab-ci.yml` to include `qa.yml` on ordinary push/MR
   pipelines without altering fullsend's trigger-source control-plane pipelines
   (FR-009; depends on T004)
