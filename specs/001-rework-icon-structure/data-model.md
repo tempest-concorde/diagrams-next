@@ -89,7 +89,7 @@ console rendering.
 | `icon_directories_found` / `icons_captured` / `icons_skipped` | int | counts; `found = captured + skipped` |
 | `entries_per_library` | map[filename → int] | entry counts per library file |
 | `unused_files` | map[reason → count] | aggregated (e.g. `png_not_embedded`) |
-| `skipped_items` | list[{path, reason}] | itemized: unparseable names, non-image files, SVG-less icons |
+| `skipped_items` | list[{path, reason}] | itemized: unparseable names, non-image files, SVG-less icons, symlinked directories |
 | `non_canonical_tokens` | list[string] | e.g. `whte`, `dark`, `standard` (FR-005) |
 | `collisions` | list[{titles, colour_key, action: merged \| disambiguated}] | every collision outcome with its colour token (FR-013) |
 | `product_assignments` | list[{icon, category}] | product-mapped icons (FR-008) |
@@ -104,3 +104,8 @@ count.
 None — a single-pass batch pipeline: discover → map → resolve collisions → render →
 report. Failure of any stage is fatal (exit 1) only for unusable input (missing input
 directory, zero SVG files found, unwritable output); file-level problems are skips.
+
+A directory entry inside the tree that is a symlink is never descended into — its
+target's bytes, possibly outside the declared tree, are never read — and is itemized
+as `symlinked_directory` (issue #64). SVGs behind such a link never count as found in
+the tree.
