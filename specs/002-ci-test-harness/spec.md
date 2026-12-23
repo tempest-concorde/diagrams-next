@@ -124,9 +124,16 @@ gate fails naming the exact location. Restore it; the gate passes.
   docstrings): every public module, class, and function MUST carry a conforming
   docstring; any gap fails the pipeline. Enforced via the lint tool's
   Google-convention docstring rules (same configuration as FR-004).
-- **FR-006**: All four gates MUST be green on main at the moment the harness is
-  introduced — existing violations MUST be remediated in the introducing change, not
-  suppressed by blanket per-file exclusions.
+- **FR-006** *(superseded in sequencing only — owner decision 2026-12-23, remediate-first)*:
+  All four gates MUST be green on main at the moment the harness is introduced —
+  existing violations MUST be remediated in the introducing change, not suppressed
+  by blanket per-file exclusions. As originally sequenced (Stage-2 flip before
+  Stage-3 remediation), main would have been intentionally red between the flip
+  and remediation; the owner's Option-1 decision inverted this — remediation
+  (#41–#43) landed FIRST while gates were non-blocking, and the enforcement flip
+  (T007, 2026-12-23) executed on a fully green main (223 tests / mypy 0 / ruff 0,
+  v0.3.0). The green-on-introduction requirement is therefore satisfied at flip
+  time, not at harness-introduction time; no gate was ever blocking while red.
 - **FR-007**: The same four gates MUST be runnable locally via a single documented
   command, producing the same verdicts as CI.
 - **FR-008**: Every failure MUST be actionable: output identifies the file, line, and

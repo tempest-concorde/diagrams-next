@@ -61,7 +61,7 @@ pushes to main are rejected (quickstart scenarios 1–2).
   failing test, an untyped def, an unused import, and a stripped public-function
   docstring; confirm each gate reports red with file/line/rule and nothing blocks
   (SC-002, FR-008; depends on T005)
-- [ ] T007 [US1] **Outer-loop-owned.** Flip enforcement (Stage 2) via the GitLab
+- [x] T007 [US1] **Outer-loop-owned.** Flip enforcement (Stage 2) via the GitLab
   API: protect `main` (push access = none, merge access = maintainers,
   `only_allow_merge_if_pipeline_succeeds = true`) per data-model.md
   `EnforcementPolicy`. PRECONDITION: feature-001's failing-first wave merged and
@@ -118,7 +118,7 @@ self-green and merges under enforcement (research.md R7).
 - [x] T014 Final validation per quickstart scenarios 3–5: `hatch run qa` green on
   main, full run under 5 minutes, protected main verified, pipeline history clean
   (SC-001..006); close GitLab issue #30 as subsumed (depends on T013)
-- [ ] T015 **Outer-loop-owned.** Record the FR-006 supersession (main is
+- [x] T015 **Outer-loop-owned.** Record the FR-006 supersession (main is
   intentionally red between Stage 2 and Stage 3) in
   `specs/002-ci-test-harness/spec.md` in diagrams-next (depends on T007)
 
