@@ -21,7 +21,7 @@ ruff defaults + Google convention).
 ## R2: Ruff configuration — defaults + Google docstring rules
 
 - **Decision**: `ruff` with the default rule set plus the full pydocstyle `D` rules
-  pinned via `pydocstyle.convention = "google"`; `target-version = "py38"`;
+  pinned via `pydocstyle.convention = "google"`; `target-version = "py312"`;
   docstring gates cover modules, classes, and functions (one config serves FR-004
   and FR-005, per clarification Q3).
 - **Rationale**: One tool, one config, machine-checkable exactly as the user

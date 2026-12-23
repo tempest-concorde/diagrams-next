@@ -36,8 +36,8 @@ line, and rule (FR-008). A gate failure anywhere fails the whole command.
 
 ## Configuration locations
 
-- ruff: `pyproject.toml` `[tool.ruff]` — default rules + `[tool.ruff.lint.pydocstyle] convention = "google"`, `target-version = "py38"`
-- mypy: `pyproject.toml` `[tool.mypy]` — `disallow_untyped_defs` for `src/` and `tests/`, defaults otherwise
+- ruff: `pyproject.toml` `[tool.ruff]` — default rules + `[tool.ruff.lint.pydocstyle] convention = "google"`, `target-version = "py312"`
+- mypy: `pyproject.toml` `[tool.mypy]` — `disallow_untyped_defs` for `src/` and `tests/`, `python_version = "3.12"` (owner decision 2026-12-23, #48: floor = 3.12; pinning makes gate semantics identical on the 3.12 CI image and newer local interpreters), defaults otherwise
 - pytest: existing `[tool.hatch.envs.test]`
 - Exclusions: none by policy — the icon tree (`Icons/`) and generated drawio XML are
   not Python and are naturally out of scope; no per-file suppressions exist

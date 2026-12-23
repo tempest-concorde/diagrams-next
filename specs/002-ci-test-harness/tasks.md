@@ -27,7 +27,7 @@ All paths relative to the drawio-lib-gen repository root unless they start with
 ## Phase 1: Setup (Tool Configuration)
 
 - [x] T001 [P] Add ruff configuration to `pyproject.toml`: default rule set plus
-  `[tool.ruff.lint.pydocstyle] convention = "google"`, `target-version = "py38"`
+  `[tool.ruff.lint.pydocstyle] convention = "google"`, `target-version = "py312"`
   (research.md R2; serves FR-004 and FR-005 in one config; data-model.md
   `QualityGate.name = lint`)
 - [x] T002 [P] Add mypy configuration to `pyproject.toml`: `disallow_untyped_defs`
@@ -105,7 +105,7 @@ naming the location; restore it — green (quickstart scenario 1, docstring case
 **Purpose**: Gate-scoped remediation after enforcement flips; each MR is
 self-green and merges under enforcement (research.md R7).
 
-- [ ] T011 Remediate docstrings repo-wide in one self-green MR — every public
+- [x] T011 Remediate docstrings repo-wide in one self-green MR — every public
   module, class, and function in `src/drawio_lib_gen/` and `tests/` (including the
   legacy `io.py`, `mxfile.py`, `svg.py`, `script.py`) gets a Google-style
   docstring; no suppressions (data-model.md `RemediationScope.suppressions` =
@@ -113,7 +113,7 @@ self-green and merges under enforcement (research.md R7).
 - [x] T012 Remediate type annotations repo-wide in one self-green MR — minimal
   annotations to satisfy the standard strict-ish gate, behaviour unchanged
   (depends on T011)
-- [ ] T013 Remediate remaining lint violations repo-wide in one self-green MR
+- [x] T013 Remediate remaining lint violations repo-wide in one self-green MR
   (depends on T012)
 - [ ] T014 Final validation per quickstart scenarios 3–5: `hatch run qa` green on
   main, full run under 5 minutes, protected main verified, pipeline history clean
