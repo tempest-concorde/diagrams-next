@@ -35,7 +35,7 @@ Per the user's direction, the build-out operates as a feedback loop on GitLab:
 
 ## Technical Context
 
-**Language/Version**: Python >= 3.8 (existing project constraint, `pyproject.toml`)
+**Language/Version**: Python >= 3.12 (owner decision 2026-12-23, #48; `pyproject.toml`)
 
 **Primary Dependencies**: typer, rich (existing); pytest (added — the test suite is
 currently empty and the constitution mandates test-first)

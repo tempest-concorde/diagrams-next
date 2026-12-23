@@ -8,7 +8,7 @@ governance docs live in diagrams-next.
 
 ## Prerequisites
 
-- Python >= 3.8 and [hatch](https://hatch.pypa.io/)
+- Python >= 3.12 and [hatch](https://hatch.pypa.io/)
 - A clone of drawio-lib-gen with the replicated icon tree at `Icons/Icons/`
   (the production tree) — the committed `fixtures/icon-tree/` works for everything
   except scenario 3's full-scale run
