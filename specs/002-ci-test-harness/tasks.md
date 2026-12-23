@@ -115,7 +115,7 @@ self-green and merges under enforcement (research.md R7).
   (depends on T011)
 - [x] T013 Remediate remaining lint violations repo-wide in one self-green MR
   (depends on T012)
-- [ ] T014 Final validation per quickstart scenarios 3–5: `hatch run qa` green on
+- [x] T014 Final validation per quickstart scenarios 3–5: `hatch run qa` green on
   main, full run under 5 minutes, protected main verified, pipeline history clean
   (SC-001..006); close GitLab issue #30 as subsumed (depends on T013)
 - [ ] T015 **Outer-loop-owned.** Record the FR-006 supersession (main is

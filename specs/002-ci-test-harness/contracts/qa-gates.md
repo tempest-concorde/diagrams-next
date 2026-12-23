@@ -9,7 +9,7 @@ local parity (FR-007).
 ## CI job
 
 ```text
-.gitlab/ci/qa.yml → job "quality" (single job, four steps)
+.gitlab-ci.yml → job "quality" (single job, four steps)
 ```
 
 | Step | Gate | Command (identical locally) |
@@ -18,9 +18,11 @@ local parity (FR-007).
 | types | type safety | `hatch run types:check` (mypy, standard strict-ish per spec FR-003) |
 | lint | lint + docstrings | `hatch run lint` (ruff check: defaults + pydocstyle `google` convention) |
 
-Pipeline-source rules: the job runs for `push` and `merge_request_event` sources
-only; it MUST NOT run for `trigger`-source pipelines (fullsend control-plane,
-FR-009). Runner tag: `itup-alm-x86`.
+Pipeline-source rules: the job runs in `merge_request_event` pipelines and
+non-protected-branch `push` pipelines only; protected-ref pushes create no
+pipeline under `workflow:rules`, and the job never runs on protected refs
+(T005, !34 review). It MUST NOT run for `trigger`-source pipelines (fullsend
+control-plane, FR-009). Runner tag: `itup-alm-x86`.
 
 ## Local commands
 
