@@ -10,6 +10,12 @@
 
 The drawio-lib-gen tool (gitlab.cee.redhat.com/chbutler/drawio-lib-gen) already builds a wheel and regenerates its 20 committed drawio libraries byte-for-byte on every change. Today those artifacts are version-controlled only implicitly — the version number in the package metadata is bumped by hand, the libraries ride along in whatever commits touch them, and there is no release gate: nothing enforces that a merge produces a coherent, versioned, published release of both the tool and its outputs. This feature makes releasing a first-class, automated, version-controlled pipeline: merges that pass the quality gates produce a semantically-versioned release of the wheel AND a matching, committed snapshot of the generated libraries, with release automation driven by conventional commits and conventional commits enforced on every merged change.
 
+## Clarifications
+
+### Session 2026-12-24
+
+- Q: Should the built wheel binary itself be committed into the repository, or published to a package registry with the release tag as its version-control record? → A: The wheel is placed as a **GitLab release asset** — attached to the release object for its tag, not published to a package index, not committed to the repo.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - A merge becomes a versioned wheel release (Priority: P1)
@@ -90,7 +96,7 @@ Each release publishes human-readable release notes derived from the conventiona
 ### Functional Requirements
 
 - **FR-001**: The pipeline MUST derive the next semantic version of the wheel from the conventional-commit types of the merged changes since the last release (feat → minor, fix → patch, BREAKING CHANGE → major; no release-triggering commits → no release).
-- **FR-002**: The pipeline MUST build the wheel with the derived version stamped in its package metadata and publish it as a versioned, retrievable artifact tagged in the repository.
+- **FR-002**: The pipeline MUST build the wheel with the derived version stamped in its package metadata and attach it as an asset of the GitLab release for its tag — the release object is the consumer's retrieval point; the wheel is not published to any package index and not committed to the repository.
 - **FR-003**: Each release MUST commit the regenerated drawio libraries (the library files and the run summary) so the release tag contains the exact artifacts that wheel version produces; artifact regeneration must be verified byte-for-byte against the tool's output before commit.
 - **FR-004**: The repository MUST enforce conventional-commit message format on all commits reaching main — via squash-merge validation of the squashed title or per-commit validation of every commit on the merge — rejecting non-conforming merges before they land.
 - **FR-005**: The enforcement rule MUST accept the conventional-commit types the release automation parses and MUST reject merges whose commits do not match `type(scope)?: description` form.
@@ -103,7 +109,7 @@ Each release publishes human-readable release notes derived from the conventiona
 ### Key Entities *(include if feature involves data)*
 
 - **Release**: a semantic version, its published wheel artifact, its committed library snapshot, its tag, and its generated notes; derived from the set of conventional commits since the prior release.
-- **Wheel Artifact**: the distributable package of the tool; its version is the release version stamped at build time.
+- **Wheel Artifact**: the distributable package of the tool; its version is the release version stamped at build time; attached to its release as a downloadable asset.
 - **Library Snapshot**: the committed set of generated drawio library files and run summary that the release's wheel version produces; byte-reproducible from the release tag.
 - **Commit (conventional)**: `type(scope)?: description` with optional body/footer; the type drives version derivation; the enforced input surface of the whole pipeline.
 - **Release Tag**: the repository marker binding a version to its commit, wheel, and libraries; the reproducibility entry point for consumers.
@@ -125,4 +131,4 @@ Each release publishes human-readable release notes derived from the conventiona
 - The curated Keep-a-Changelog file remains canonical for human-readable history; generated release notes compose with it (extend or reference), per US4.
 - The 20 committed libraries and run summary continue to live at the repository root as the reproducibility oracle; the release snapshot commits there, not to a new location.
 - Conventional-commit enforcement targets merges to main only; other branches may carry any message shape.
-- Publication targets reachable from the repository's CI (the GitLab package registry or equivalent) — no external, unreachable publishing dependency is introduced.
+- The built wheel attaches to the GitLab release object as a release asset (owner clarification 2026-12-24); it is not published to a package index. GitLab's generic-package storage backs the asset upload, and the release page is the retrieval entry point.
