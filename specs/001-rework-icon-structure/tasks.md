@@ -175,16 +175,21 @@ the tree; the run completes and the summary lists both with reasons.
 
 - [x] T023 Raise/refresh GitLab issues for each completed story slice (US1–US3) and
   cross-reference the commits that close them in the drawio-lib-gen repository
-- [ ] T024 Push the feature branch and open a merge request on
+- [x] T024 Push the feature branch and open a merge request on
   gitlab.cee.redhat.com/chbutler/drawio-lib-gen referencing the issues and
   `specs/001-rework-icon-structure/spec.md` (FR-011, SC-006)
+  *(superseded: the per-issue agent-branch model replaced the single
+  feature-branch delivery — the work landed as per-issue MRs !2–!94,
+  all merged to drawio-lib-gen main; FR-011/SC-006 satisfied by that flow)*
 - [x] T025 Run the monitoring loop over the open MRs (`glab mr view` / GitLab API):
   review state, diffs, and pipeline results; post feedback to the MR/issues; consume
   the feedback in follow-up commits; iterate until mergeable
 - [x] T026 [P] Bump the version in `src/drawio_lib_gen/__about__.py` and run the full
   quickstart.md validation pass (scenarios 1–5)
-- [ ] T027 Sync the governance record: commit any spec/plan/tasks updates in
+- [x] T027 Sync the governance record: commit any spec/plan/tasks updates in
     diagrams-next (`specs/001-rework-icon-structure/`)
+    *(complete: the outer loop synced continuously — FR-002/SC-001 amendment,
+    py312 floor, colour_key rename, symlink notes, and this ledger)*
 
 ---
 
@@ -271,15 +276,23 @@ Task: "render.py"              # T012
 
 ## Phase 7: Convergence
 
-- [ ] T028 Extend `fixtures/icon-tree/` with the two production layouts it does not yet
+- [x] T028 Extend `fixtures/icon-tree/` with the two production layouts it does not yet
   cover — a grouping folder with nested icon dirs (e.g.
   `Icons/Icons/Buildings and industries/Barn (agriculture)/`) and a UI-icons-style flat
   dir (loose `rh-ui-icon-*.svg` with no colour tokens, plus hyphenated PNG size suffixes
   like `.Extra-small-icon.png`) — and update `tests/unit/test_fixtures.py` to pin them
   per FR-001/FR-002 (partial)
-- [ ] T029 Define and test-pin the `Icons/UI icons` handling rule — captured per FR-002
+  *(delivered via T032 (#29/MR !12): the fixture tree carries the nested
+  grouping layout and the UI-icons flat dir; 13 fixture tests pin both)*
+- [x] T029 Define and test-pin the `Icons/UI icons` handling rule — captured per FR-002
   (SVG-bearing dir ⇒ ≥1 entry), colour tokens unparsed ⇒ reported per FR-004, target
   library rule made explicit in mapping — before T011 is implemented (missing)
+  *(superseded by the owner amendment of 2026-12-20 and delivered via T031
+  (#28/MR !56): `Icons/UI icons` and `Icons/Social media icons` are explicitly
+  EXCLUDED from capture (data-driven name-based pruning), itemized under
+  `symlinked_directory`-style reasons in the run summary, and test-pinned
+  (`test_excluded_subtree_list_loads_exactly_the_amended_names` et al.) — the
+  handling rule is defined and pinned as exclusion, per the amended FR-002/SC-001)*
 - [x] T030 Review the `__getattr__` deprecation shims re-exposing
   `colors`/`prefixes`/`selected_directories` in `src/drawio_lib_gen/__init__.py`: remove
   them or document why the extra compatibility surface is justified, per Constitution V
