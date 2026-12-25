@@ -82,11 +82,11 @@
 
 ### Tests for User Story 3
 
-- [ ] T012 [P] [US3] Text-pin the CI-config invariants in `tests/test_ci_config.py` (the repo's established pattern): the commit-lint job runs on `merge_request_event` as a blocking gate, validates every commit title in `git log origin/main..HEAD` via `src/drawio_lib_gen/commit_lint.py` (FR-004/FR-005), release stages never run on MRs, and the fullsend control-plane jobs are untouched (FR-009).
+- [x] T012 [P] [US3] Text-pin the CI-config invariants in `tests/test_ci_config.py` (the repo's established pattern): the commit-lint job runs on `merge_request_event` as a blocking gate, validates every commit title in `git log origin/main..HEAD` via `src/drawio_lib_gen/commit_lint.py` (FR-004/FR-005), release stages never run on MRs, and the fullsend control-plane jobs are untouched (FR-009).
 
 ### Implementation for User Story 3
 
-- [ ] T013 [US3] Add the commit-lint gate job to `.gitlab-ci.yml` (blocking via the existing pipelines-must-succeed flip), exempting only GitLab's generated merge-commit titles per `data-model.md` `Commit.title`; verify live on a throwaway MR that a bad title blocks and a good title passes (SC-002).
+- [x] T013 [US3] Add the commit-lint gate job to `.gitlab-ci.yml` (blocking via the existing pipelines-must-succeed flip), exempting only GitLab's generated merge-commit titles per `data-model.md` `Commit.title`; verify live on a throwaway MR that a bad title blocks and a good title passes (SC-002).
 
 **Checkpoint**: 100% of commits reaching main carry conventional format (SC-002).
 
