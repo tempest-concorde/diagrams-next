@@ -19,7 +19,7 @@
 
 **Purpose**: Bring the release tooling into the project before any pipeline work.
 
-- [ ] T001 Add python-semantic-release (psr) to the dev dependencies and the baseline `[tool.semantic_release]` config in `pyproject.toml`: conventional-commit parser, `vX.Y.Z` tag format, `major_on_zero = false` (0.x semantics per research.md R7), and exclusion of psr's own `chore(release):` commits from subsequent derivation.
+- [x] T001 Add python-semantic-release (psr) to the dev dependencies and the baseline `[tool.semantic_release]` config in `pyproject.toml`: conventional-commit parser, `vX.Y.Z` tag format, `major_on_zero = false` (0.x semantics per research.md R7), and exclusion of psr's own `chore(release):` commits from subsequent derivation.
 
 ---
 
