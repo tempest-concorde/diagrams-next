@@ -27,7 +27,7 @@
 
 **Purpose**: The shared rule and the pipeline skeleton all stories build on.
 
-- [ ] T002 [P] Write red-first unit tests in `tests/unit/test_commit_lint.py` for the conventional-commit validator, then implement it in `src/drawio_lib_gen/commit_lint.py`: the single-source pattern `^(feat|fix|docs|style|refactor|perf|test|build|ci|chore)(\([a-z0-9-]+\))?!?: .+` per `contracts/release.md` and `data-model.md` `Commit.title`/`Commit.type`, exact-match exemption for GitLab's generated `Merge branch *` titles, and failure output naming the offending commit and expected pattern.
+- [x] T002 [P] Write red-first unit tests in `tests/unit/test_commit_lint.py` for the conventional-commit validator, then implement it in `src/drawio_lib_gen/commit_lint.py`: the single-source pattern `^(feat|fix|docs|style|refactor|perf|test|build|ci|chore)(\([a-z0-9-]+\))?!?: .+` per `contracts/release.md` and `data-model.md` `Commit.title`/`Commit.type`, exact-match exemption for GitLab's generated `Merge branch *` titles, and failure output naming the offending commit and expected pattern.
 - [x] T003 [P] Extend `.gitlab-ci.yml` with the release-pipeline skeleton per research.md R6: `workflow` rules separating `merge_request_event` (gates) from push-to-main (release stages), a dedicated `release` stage that never runs on MRs, existing quality gates and the fullsend control-plane jobs untouched (FR-009).
 
 **Checkpoint**: Foundation ready — US1 and US3 can start in parallel.
