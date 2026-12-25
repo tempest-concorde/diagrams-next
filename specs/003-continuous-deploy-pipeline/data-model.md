@@ -28,7 +28,7 @@ The enforced input surface of the whole pipeline.
 | Field | Type | Rules |
 |-------|------|-------|
 | `title` | `type(scope)?: description` | MUST match the conventional pattern (FR-005); the `type` drives version derivation |
-| `type` | enum | `feat`, `fix`, `BREAKING CHANGE` (footer or `!`), plus non-triggering `chore`, `docs`, `test`, `refactor`, `build`, `ci`, `style`, `perf` |
+| `type` | enum | `feat`, `fix` (both minor/patch triggers), `perf` (patch trigger, per the landed psr config), `BREAKING CHANGE` (footer — `BREAKING CHANGE:` or `BREAKING-CHANGE:`, blank-line separated — or `!`), plus non-triggering `chore`, `docs`, `test`, `refactor`, `build`, `ci`, `style` |
 | `scope` | optional token | Parenthesized, no spaces; does not affect derivation |
 | `body`/`footer` | optional text | `BREAKING CHANGE:` footer (or `!`) triggers major-bump semantics |
 

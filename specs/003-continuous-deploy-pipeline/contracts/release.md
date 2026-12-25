@@ -12,7 +12,7 @@ The continuous-deploy pipeline's externally observable behavior — what merges,
 ## Release decision (push to main, post-merge)
 
 - Input: the conventional commits on main since the last `vX.Y.Z` tag.
-- Derivation: `feat` → minor; `fix` → patch; breaking (`!`/`BREAKING CHANGE:`) → major (0.x: minor until a 1.0 is declared, `major_on_zero = false`); all others (`chore`, `docs`, `test`, `ci`, `build`, `style`, `perf`, `refactor`) → no release.
+- Derivation: `feat` → minor; `fix` and `perf` → patch; breaking (`!`/`BREAKING CHANGE:` or `BREAKING-CHANGE:` footer, blank-line separated) → major (0.x: minor until a 1.0 is declared, `major_on_zero = false`); all others (`chore`, `docs`, `test`, `ci`, `build`, `style`, `refactor`) → no release. *(Amended 2026-12-25: `perf` patches per the landed psr config — `patch_tags = ["fix", "perf"]`, pinned by T004's tests; footer semantics match the pinned parser 10.7.0.)*
 - No triggering commits → the pipeline records a skipped decision and exits green. No tag, no artifacts.
 - The release tooling's own commits (`chore(release): vX.Y.Z`) are excluded from subsequent derivation.
 
